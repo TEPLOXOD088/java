@@ -1,0 +1,28 @@
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.Set;
+
+public class Main {
+
+    public static <T> ArrayList<T> removeDuplicates(ArrayList<T> list) {
+        Set<T> set = new LinkedHashSet<>(list);
+        return new ArrayList<>(set);
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println(removeDuplicates(new ArrayList<>()));
+
+        System.out.println(removeDuplicates(
+                new ArrayList<>(java.util.List.of(1))));
+
+        System.out.println(removeDuplicates(
+                new ArrayList<>(java.util.List.of(1, 2, 3))));
+
+        System.out.println(removeDuplicates(
+                new ArrayList<>(java.util.List.of("A", "A", "B"))));
+
+        System.out.println(removeDuplicates(
+                new ArrayList<>(java.util.List.of(1, 1, 3, 3, 5, 5))));
+    }
+}
