@@ -1,0 +1,65 @@
+class Node<T> {
+    private T data;
+    private Node<T> left;
+    private Node<T> right;
+
+    public Node(T data) {
+        this.data = data;
+    }
+
+    public T getData() {
+        return data;
+    }
+
+    public void setLeft(Node<T> node) {
+        left = node;
+    }
+
+    public void setRight(Node<T> node) {
+        right = node;
+    }
+
+    public Node<T> left() {
+        return left;
+    }
+
+    public Node<T> right() {
+        return right;
+    }
+}
+
+class Squirrel {
+    private String name;
+
+    public Squirrel(String name) {
+        this.name = name;
+    }
+
+    public String toString() {
+        return name;
+    }
+}
+
+public class Main {
+    public static void traverse(Node<Squirrel> node) {
+        if (node == null) {
+            return;
+        }
+
+        System.out.println(node.getData());
+        traverse(node.left());
+        traverse(node.right());
+    }
+
+    public static void main(String[] args) {
+        Node<Squirrel> root = new Node<>(new Squirrel("Jack"));
+
+        root.setLeft(new Node<>(new Squirrel("Max")));
+        root.setRight(new Node<>(new Squirrel("Sam")));
+
+        root.left().setLeft(new Node<>(new Squirrel("Bob")));
+        root.right().setRight(new Node<>(new Squirrel("Alex")));
+
+        traverse(root);
+    }
+}
