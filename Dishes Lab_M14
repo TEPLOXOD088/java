@@ -1,0 +1,76 @@
+class MyStack<T> {
+    private T[] items;
+    private int count;
+
+    @SuppressWarnings("unchecked")
+    public MyStack(int capacity) {
+        items = (T[]) new Object[capacity];
+        count = 0;
+    }
+
+    public void push(T item) {
+        if (count == items.length) {
+            System.out.println("Stack is full!");
+            return;
+        }
+        items[count++] = item;
+    }
+
+    public T pop() {
+        if (count == 0) {
+            System.out.println("Stack is empty!");
+            return null;
+        }
+        T item = items[--count];
+        items[count] = null;
+        return item;
+    }
+
+    public T peek() {
+        if (count == 0) {
+            return null;
+        }
+        return items[count - 1];
+    }
+
+    public int size() {
+        return count;
+    }
+
+    public void clear() {
+        while (count > 0) {
+            items[--count] = null;
+        }
+    }
+}
+
+class Dish {
+    private String name;
+
+    public Dish(String name) {
+        this.name = name;
+    }
+
+    public String toString() {
+        return name;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        MyStack<Dish> stack = new MyStack<>(3);
+
+        stack.push(new Dish("Red Dish"));
+        stack.push(new Dish("Blue Dish"));
+        stack.push(new Dish("White Dish"));
+        stack.push(new Dish("Green Dish"));
+
+        System.out.println("Size: " + stack.size());
+        System.out.println("Peek: " + stack.peek());
+        System.out.println("Pop: " + stack.pop());
+        System.out.println("Size: " + stack.size());
+
+        stack.clear();
+        System.out.println("Size after clear: " + stack.size());
+    }
+}
